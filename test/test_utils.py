@@ -2316,6 +2316,16 @@ Line 1
         test(self._JWT_WITH_REORDERED_HEADERS_AND_RS256_ALG)
         test(self._JWT_WITH_EXTRA_HEADERS_AND_ES256_ALG)
 
+    def test_request_dump_filename(self):
+        from yt_dlp.utils._utils import _request_dump_filename
+
+        self.assertEqual(
+            _request_dump_filename('https://example.com/sub.m3u8', 'abc123'),
+            'abc123_https_-_example.com_sub.m3u8.dump')
+        self.assertEqual(
+            _request_dump_filename('https://example.com/sub.m3u8', None),
+            'https_-_example.com_sub.m3u8.dump')
+
 
 if __name__ == '__main__':
     unittest.main()

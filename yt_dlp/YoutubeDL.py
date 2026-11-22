@@ -4485,6 +4485,7 @@ class YoutubeDL:
 
             try:
                 sub_copy = sub_info.copy()
+                sub_copy.setdefault('id', info_dict.get('id'))
                 sub_copy.setdefault('http_headers', info_dict.get('http_headers'))
                 self.dl(sub_filename, sub_copy, subtitle=True)
                 sub_info['filepath'] = sub_filename
